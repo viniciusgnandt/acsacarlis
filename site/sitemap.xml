@@ -367,7 +367,7 @@
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/acidente-trabalho.html</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -390,14 +390,39 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/acordo-trabalhista.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/adicional-de-insalubridade.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/adicional-de-periculosidade.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/adicional-noturno.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/advertencia-no-trabalho.html</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/assedio-moral-no-trabalho.html</loc>
         <lastmod>2026-10-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/banco-de-horas.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -426,6 +451,46 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/demissao-por-acordo.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/desvio-e-acumulo-de-funcao.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/doenca-ocupacional-e-burnout.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/equiparacao-salarial.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/escala-12x36.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/escala-6x1-5x2-exemplos-praticos.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/estabilidade-gestante.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/feriado-e-domingo-trabalhado.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/ferias-regras-direitos.html</loc>
         <lastmod>2026-10-14</lastmod>
         <changefreq>monthly</changefreq>
@@ -434,6 +499,11 @@
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/fgts-o-que-e-como-funciona.html</loc>
         <lastmod>2026-10-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/fim-da-escala-6x1.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -448,6 +518,21 @@
         <lastmod>2026-10-14</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/intervalo-intrajornada.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/jornada-42-horas-empresa-nao-adaptou.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/multa-rescisoria-40-fgts.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/pedido-de-demissao-direitos.html</loc>
@@ -468,8 +553,23 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/sobreaviso.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/trabalho-intermitente.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/trabalho-sem-carteira-assinada.html</loc>
         <lastmod>2026-10-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/vale-transporte.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -493,7 +593,7 @@
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/pejotizacao-vinculo-empregaticio.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-12-07</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
