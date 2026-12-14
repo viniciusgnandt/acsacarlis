@@ -565,11 +565,18 @@
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/piso-salarial-engenheiro.html</loc>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/pj-tem-direito-a-ferias.html</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/plr-na-demissao.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -612,6 +619,11 @@
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/vale-transporte.html</loc>
         <lastmod>2026-12-10</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/vendedor-externo-hora-extra-comissoes.html</loc>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
