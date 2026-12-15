@@ -528,6 +528,11 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://acsacarlis.adv.br/trabalhista/blog/home-office-hora-extra.html</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/horas-extras-como-funciona.html</loc>
         <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
@@ -577,6 +582,7 @@
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/plr-na-demissao.html</loc>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
@@ -624,6 +630,7 @@
     </url>
     <url>
         <loc>https://acsacarlis.adv.br/trabalhista/blog/vendedor-externo-hora-extra-comissoes.html</loc>
+        <lastmod>2026-12-14</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
