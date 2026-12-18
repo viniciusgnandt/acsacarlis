@@ -4,30 +4,59 @@ document.addEventListener('DOMContentLoaded', function () {
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 });
 
-// Captura do GCLID (identificador de clique do Google Ads) para permitir,
-// no futuro, importar de volta ao Ads quais cliques viraram clientes reais
-// (Conversion Import). Guardado por até 90 dias, mesma janela de conversão
-// usada na conta.
-var GCLID_STORAGE_KEY = 'acsa_gclid';
+// Captura do identificador de clique do Google Ads, para importar de volta ao
+// Ads quais cliques viraram clientes reais (Conversion Import). Guardado por
+// até 90 dias, mesma janela de conversão usada na conta.
+//
+// Normalmente vem como "gclid". Em parte dos cliques de iPhone o Google manda
+// "gbraid" ou "wbraid" no lugar: esses não servem para o import por GCLID, mas
+// são registrados para a contagem de cliques bater com a do Ads.
+var GCLID_STORAGE_KEY = 'acsa_gclid'; // formato antigo, só GCLID (ainda lido)
+var AD_CLICK_STORAGE_KEY = 'acsa_ad_click';
 var GCLID_MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
+var AD_CLICK_PARAMS = ['gclid', 'gbraid', 'wbraid']; // ordem de preferência
 
-function captureGclid() {
+function readStoredAdClick(key) {
     try {
-        var params = new URLSearchParams(window.location.search);
-        var gclid = params.get('gclid');
-        if (gclid) {
-            localStorage.setItem(GCLID_STORAGE_KEY, JSON.stringify({ value: gclid, ts: Date.now() }));
-            return gclid;
-        }
-        var stored = localStorage.getItem(GCLID_STORAGE_KEY);
-        if (!stored) return null;
-        var parsed = JSON.parse(stored);
+        var parsed = JSON.parse(localStorage.getItem(key));
         if (!parsed || !parsed.value || (Date.now() - parsed.ts) > GCLID_MAX_AGE_MS) return null;
-        return parsed.value;
+        return { tipo: parsed.tipo || 'gclid', value: parsed.value };
     } catch (e) {
         return null;
     }
 }
+
+// Devolve { tipo, value } do clique de anúncio mais recente, ou null.
+function captureAdClick() {
+    try {
+        var params = new URLSearchParams(window.location.search);
+        for (var i = 0; i < AD_CLICK_PARAMS.length; i++) {
+            var value = params.get(AD_CLICK_PARAMS[i]);
+            if (!value) continue;
+            try {
+                localStorage.setItem(AD_CLICK_STORAGE_KEY, JSON.stringify({
+                    tipo: AD_CLICK_PARAMS[i], value: value, ts: Date.now(),
+                }));
+            } catch (e) {
+                // armazenamento bloqueado (modo privado) — ainda vale para esta página
+            }
+            return { tipo: AD_CLICK_PARAMS[i], value: value };
+        }
+    } catch (e) {
+        return null;
+    }
+    return readStoredAdClick(AD_CLICK_STORAGE_KEY) || readStoredAdClick(GCLID_STORAGE_KEY);
+}
+
+function captureGclid() {
+    var click = captureAdClick();
+    return click && click.tipo === 'gclid' ? click.value : null;
+}
+
+// Precisa rodar já na chegada: o código só está na URL da primeira página. Se
+// fosse lido apenas no clique do WhatsApp, quem navega para outra página antes
+// de clicar ficaria sem registro (bug corrigido em 18/12/2026).
+captureAdClick();
 window.acsaGetGclid = captureGclid;
 
 // Registra o GCLID automaticamente numa planilha (aba "Cliques (Auto)"),
@@ -38,9 +67,9 @@ var GCLID_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbz1JQdcPWL3WZeJ
 
 function reportGclidClick(source) {
     try {
-        var gclid = captureGclid();
-        if (!gclid) return;
-        var url = GCLID_WEBHOOK_URL + '?gclid=' + encodeURIComponent(gclid) + '&origem=' + encodeURIComponent(source || 'unknown');
+        var click = captureAdClick();
+        if (!click) return;
+        var url = GCLID_WEBHOOK_URL + '?' + click.tipo + '=' + encodeURIComponent(click.value) + '&origem=' + encodeURIComponent(source || 'unknown');
         if (navigator.sendBeacon) {
             navigator.sendBeacon(url);
         } else {
@@ -79,12 +108,12 @@ function reportCalculadoraLead(data) {
         var gclid = captureGclid();
         if (gclid) params.set('gclid', gclid);
         // Canal é sempre binário: só existem duas perguntas relevantes aqui —
-        // "tem gclid salvo (veio de anúncio em algum momento nos últimos 90
+        // "tem clique de anúncio salvo (veio de anúncio em algum momento nos últimos 90
         // dias)" ou não. "Página de origem" (acima) é quem registra se ESSA
         // visita específica teve referrer — são perguntas diferentes; não usar
         // a mesma palavra ("direto") nas duas colunas pra não parecer a mesma
         // coisa numa leitura rápida da planilha.
-        params.set('canal', gclid ? 'ads' : 'nao-ads');
+        params.set('canal', captureAdClick() ? 'ads' : 'nao-ads');
         var url = GCLID_WEBHOOK_URL + '?' + params.toString();
         if (navigator.sendBeacon) {
             navigator.sendBeacon(url);

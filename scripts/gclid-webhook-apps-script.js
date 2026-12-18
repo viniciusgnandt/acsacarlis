@@ -11,7 +11,8 @@
  *
  * Dois tipos de evento, duas abas:
  * - Clique no WhatsApp (sem parâmetro "lead"): grava em "Cliques (Auto)"
- *   como antes.
+ *   como antes. Clique de anúncio sem GCLID (gbraid/wbraid, parte dos
+ *   iPhones) entra como "SEM GCLID (...)", com o código na coluna D.
  * - Uso da calculadora (parâmetro lead=calculadora, disparado toda vez que
  *   alguém calcula a estimativa, mesmo sem preencher nome/telefone): grava
  *   em "Leads Calculadora", com o GCLID junto quando existir, pra poder
@@ -77,14 +78,23 @@ function handleClick(e) {
             // Sem coluna de "aceite" separada: preencher nome/telefone já é o
             // aceite (texto do formulário deixa isso explícito ao usuário).
             sheetLead.appendRow([ts, nome, telefone, salario, admissao, demissao, tipo, fgtsInformado, diasFalta, outrosDescontos, feriasVencidas, totalEstimado, canal, paginaOrigem, gclid]);
-        } else if (gclid) {
+        } else if (gclid || e.parameter.gbraid || e.parameter.wbraid) {
             var sheet = ss.getSheetByName('Cliques (Auto)');
             if (!sheet) {
                 sheet = ss.insertSheet('Cliques (Auto)');
                 sheet.appendRow(['Timestamp', 'Google Click ID', 'Origem']);
             }
             var origem = e.parameter.origem || '';
-            sheet.appendRow([ts, gclid, origem]);
+            if (gclid) {
+                sheet.appendRow([ts, gclid, origem]);
+            } else {
+                // Parte dos cliques de iPhone chega com gbraid/wbraid em vez de
+                // gclid. Não servem pro Conversion Import por GCLID: a coluna B
+                // leva um aviso (que o script de import recusa por formato) e o
+                // código original fica na coluna D.
+                var tipoBraid = e.parameter.gbraid ? 'gbraid' : 'wbraid';
+                sheet.appendRow([ts, 'SEM GCLID (' + tipoBraid + ')', origem, e.parameter[tipoBraid]]);
+            }
         }
     } catch (err) {
         // silencioso — nunca deixa o webhook quebrar por erro de gravação
