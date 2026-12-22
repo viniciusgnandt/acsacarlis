@@ -26,7 +26,7 @@
  */
 
 var SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1x0p88V2l6dzEoV3z5M3031zpwWLK7cWplsUloxByVtg/edit';
-var SHEET_NAME = 'Página1';
+var SHEET_NAME = 'Conversões'; // aba renomeada de "Página1"; o nome errado fez o script falhar de 15 a 21/12/2026
 
 function main() {
     var sheet = SpreadsheetApp.openByUrl(SPREADSHEET_URL).getSheetByName(SHEET_NAME);
